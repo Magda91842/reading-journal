@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7dce7">
+<title>Reading Journal ♡</title>
+<style>
+:root {
+  --pink:#d68eaa;
+  --light:#fff7fa;
+  --soft:#f8e3eb;
+  --dark:#754c60;
+  --white:#fff;
+  --line:#efd2df;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--light);color:var(--dark);
+  font-family:Georgia,serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+header{
+  background:linear-gradient(135deg,#f5dce6,#fcecf2);
+  text-align:center;padding:30px 15px 22px;
+}
+header h1{font-size:clamp(30px,5vw,43px);margin:0}
+header p{font-size:11px;letter-spacing:3px;margin-top:9px}
+nav{
+  display:flex;justify-content:center;gap:8px;flex-wrap:wrap;
+  background:#f1d2df;padding:12px;
+}
+nav button,.btn{
+  border:0;border-radius:22px;padding:10px 15px;
+  background:#fff7fa;color:var(--dark);
+}
+nav button:hover,.btn:hover{background:#eac0d1}
+main{max-width:1050px;margin:auto;padding:25px 18px 55px}
+h2{font-size:26px}
+h3{font-size:19px}
+.muted{color:#a27c8d;font-size:13px}
+.primary{
+  background:var(--pink);color:white;border:0;
+  border-radius:25px;padding:12px 20px;
+}
+.secondary{
+  background:#f5e2ea;color:var(--dark);border:0;
+  border-radius:20px;padding:10px 15px;
+}
+.panel{
+  background:white;border:1px solid var(--line);
+  border-radius:18px;padding:18px;margin:18px 0;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin:20px 0;
+}
+.stat{
+  background:white;border:1px solid var(--line);
+  border-radius:15px;padding:17px 10px;text-align:center;
+}
+.stat strong{display:block;font-size:25px;margin-bottom:5px}
+.shelf{
+  display:flex;align-items:end;gap:15px;flex-wrap:wrap;
+  padding:18px 14px 12px;
+  background:linear-gradient(to bottom,#fff8fb 88%,#d9aabd 88%);
+  border-bottom:9px solid #c99aaf;
+  margin:18px 0 27px;
+  min-height:190px;
+}
+.book{width:112px;text-align:center;cursor:pointer}
+.book img{
+  width:100%;height:155px;object-fit:cover;
+  border-radius:3px 8px 8px 3px;
+  box-shadow:3px 4px 8px #cbb3be;
+  background:#f2dce5;
+}
+.book p{font-size:13px;line-height:1.3}
+.book:hover{transform:translateY(-4px)}
+.hidden{display:none!important}
+input,textarea,select{
+  display:block;width:100%;padding:11px;
+  margin:6px 0 15px;border:1px solid var(--line);
+  border-radius:10px;background:#fffafd;color:var(--dark);
+}
+textarea{min-height:100px;resize:vertical}
+label{font-size:14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cover-large{
+  width:145px;height:210px;object-fit:cover;
+  border-radius:6px;box-shadow:4px 5px 12px #d9bdca;
+}
+.detail-top{display:flex;gap:22px;align-items:start;flex-wrap:wrap}
+.progress{height:11px;background:#f3e3e9;border-radius:20px;overflow:hidden}
+.progress div{height:100%;background:var(--pink)}
+.quote{
+  background:#fff3f7;border-left:4px solid var(--pink);
+  padding:14px;margin:10px 0;border-radius:8px;
+}
+.calendar{
+  display:grid;grid-template-columns:repeat(7,1fr);gap:5px;
+}
+.day{
+  text-align:center;padding:12px 2px;background:white;
+  border:1px solid var(--line);border-radius:8px;font-size:13px;
+}
+.day.read{background:#edc3d4}
+footer{text-align:center;padding:20px;color:#a27c8d;font-size:12px}
+@media(max-width:600px){
+  main{padding:18px 13px 40px}
+  .stats{gap:7px}
+  .stat{padding:13px 4px}
+  .stat strong{font-size:21px}
+  .book{width:calc(33.33% - 10px)}
+  .book img{height:135px}
+  .formgrid{grid-template-columns:1fr}
+  nav{gap:5px}
+  nav button{font-size:12px;padding:9px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Reading Journal ♡</h1>
+  <p>MY LITTLE WORLD OF BOOKS</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">Home</button>
+  <button onclick="showPage('library')">My Library</button>
+  <button onclick="showPage('calendar')">Calendar</button>
+  <button onclick="showPage('stats')">Statistics</button>
+  <button onclick="showPage('quotesPage')">My Quotes</button>
+</nav>
+
+<main>
+<section id="home">
+  <h2>Welcome to your reading journal 🌷</h2>
+  <p class="muted">A little place for every story you love.</p>
+  <div class="stats">
+    <div class="stat"><strong id="totalBooks">0</strong><span>Books</span></div>
+    <div class="stat"><strong id="finishedBooks">0</strong><span>Finished</span></div>
+    <div class="stat"><strong id="totalPages">0</strong><span>Pages read</span></div>
+  </div>
+  <div class="panel">
+    <h3>My reading goal ♡</h3>
+    <p id="goalText">0 of 20 books</p>
+    <div class="progress"><div id="goalBar" style="width:0%"></div></div>
+    <button class="secondary" onclick="changeGoal()">Change my goal</button>
+  </div>
+  <h3>Currently reading</h3>
+  <div id="currentShelf" class="shelf"></div>
+  <button class="primary" onclick="showPage('library')">Open my library →</button>
+</section>
+
+<section id="library" class="hidden">
+  <h2>My little library ♡</h2>
+  <p class="muted">Every book has its own story.</p>
+  <button class="primary" onclick="openForm()">+ Add a book</button>
+  <div id="shelves"></div>
+</section>
+
+<section id="formPage" class="hidden">
+  <button class="secondary" onclick="showPage('library')">← Back</button>
+  <h2 id="formHeading">Add a new book ♡</h2>
+  <form id="bookForm">
+    <label>Book title *</label>
+    <input id="title" required placeholder="Book title">
+    <label>Author</label>
+    <input id="author" placeholder="Author's name">
+    <div class="formgrid">
+      <div><label>Total pages</label><input id="pages" type="number" min="1" placeholder="350"></div>
+      <div><label>Current page</label><input id="currentPage" type="number" min="0" placeholder="0"></div>
+    </div>
+    <label>Cover image link</label>
+    <input id="cover" type="url" placeholder="https://...">
+    <label>Genre</label>
+    <input id="genre" placeholder="Thriller, romance...">
+    <label>Status</label>
+    <select id="status">
+      <option value="Want to read">Want to read</option>
+      <option value="Currently reading">Currently reading</option>
+      <option value="Finished">Finished</option>
+      <option value="Paused">Paused</option>
+    </select>
+    <div class="formgrid">
+      <div><label>Start date</label><input id="startDate" type="date"></div>
+      <div><label>Finish date</label><input id="finishDate" type="date"></div>
+    </div>
+    <button class="primary" type="submit">Save book ♡</button>
+  </form>
+</section>
+
+<section id="detail" class="hidden">
+  <button class="secondary" onclick="showPage('library')">← My library</button>
+  <div class="panel">
+    <div class="detail-top">
+      <img id="detailCover" class="cover-large" alt="Book cover">
+      <div>
+        <h2 id="detailTitle"></h2>
+        <p id="detailAuthor"></p>
+        <p id="detailGenre" class="muted"></p>
+        <p id="detailStatus"></p>
+        <button class="secondary" onclick="editBook()">Edit book information</button>
+      </div>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>My reading progress 📖</h3>
+    <p id="progressText"></p>
+    <div class="progress"><div id="detailBar"></div></div>
+    <label>Update current page</label>
+    <input id="detailCurrent" type="number" min="0">
+    <button class="primary" onclick="updateProgress()">Save progress</button>
+  </div>
+  <div class="panel">
+    <h3>My rating ⭐</h3>
+    <select id="detailRating">
+      <option value="">No rating yet</option>
+      <option value="1">★☆☆☆☆</option>
+      <option value="2">★★☆☆☆</option>
+      <option value="3">★★★☆☆</option>
+      <option value="4">★★★★☆</option>
+      <option value="5">★★★★★</option>
+    </select>
+    <h3>My personal review</h3>
+    <textarea id="detailReview" placeholder="What did I think about this book?"></textarea>
+    <h3>Favourite characters</h3>
+    <textarea id="detailCharacters" placeholder="Which characters did I love?"></textarea>
+    <h3>What did I learn?</h3>
+    <textarea id="detailLessons" placeholder="What did this story teach me?"></textarea>
+    <h3>Favourite quotes</h3>
+    <textarea id="detailQuotes" placeholder="Write your favourite quotes..."></textarea>
+    <button class="primary" onclick="saveJournal()">Save my journal ♡</button>
+  </div>
+  <button class="secondary" onclick="deleteBook()">Delete this book</button>
+</section>
+
+<section id="calendar" class="hidden">
+  <h2>My reading calendar ♡</h2>
+  <p class="muted">Mark the days when you read.</p>
+  <div class="panel">
+    <label>Select a reading date</label>
+    <input type="date" id="readingDate">
+    <button class="primary" onclick="markReading()">I read today ♡</button>
+    <div id="calendarGrid" class="calendar" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<section id="stats" class="hidden">
+  <h2>My reading statistics ♡</h2>
+  <div class="stats">
+    <div class="stat"><strong id="sBooks">0</strong><span>Total books</span></div>
+    <div class="stat"><strong id="sPages">0</strong><span>Pages read</span></div>
+    <div class="stat"><strong id="sAverage">—</strong><span>Average rating</span></div>
+  </div>
+  <div class="panel">
+    <h3>Books by status</h3>
+    <div id="statusStats"></div>
+  </div>
+</section>
+
+<section id="quotesPage" class="hidden">
+  <h2>My favourite quotes ♡</h2>
+  <p class="muted">Little words that stay with us.</p>
+  <div id="allQuotes"></div>
+</section>
+</main>
+
+<footer>Made with love and a little bit of pink ♡</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const blankCover = "data:image/svg+xml," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="180" height="260"><rect width="100%" height="100%" fill="#f3dce6"/><text x="50%" y="48%" text-anchor="middle" font-size="45" fill="#b87996">♡</text><text x="50%" y="62%" text-anchor="middle" font-size="14" fill="#80556a">My book</text></svg>'
+);
+let books = JSON.parse(localStorage.getItem("readingBooks") || "[]");
+let readingDays = JSON.parse(localStorage.getItem("readingDays") || "[]");
+let goal = Number(localStorage.getItem("readingGoal") || 20);
+let activeId = null;
+let editId = null;
+
+function persist(){
+  localStorage.setItem("readingBooks",JSON.stringify(books));
+  localStorage.setItem("readingDays",JSON.stringify(readingDays));
+}
+function showPage(id){
+  document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+  $(id).classList.remove("hidden");
+  if(id==="home") renderHome();
+  if(id==="library") renderLibrary();
+  if(id==="stats") renderStats();
+  if(id==="calendar") renderCalendar();
+  if(id==="quotesPage") renderQuotes();
+  window.scrollTo(0,0);
+}
+function openForm(id=null){
+  editId=id;
+  $("bookForm").reset();
+  $("formHeading").textContent=id?"Edit book":"Add a new book ♡";
+  if(id){
+    const b=books.find(x=>x.id===id);
+    ["title","author","pages","currentPage","cover","genre","status","startDate","finishDate"]
+      .forEach(k=>$(k).value=b[k]??"");
+  }
+  showPage("formPage");
+}
+$("bookForm").onsubmit=e=>{
+  e.preventDefault();
+  const data={};
+  ["title","author","pages","currentPage","cover","genre","status","startDate","finishDate"]
+    .forEach(k=>data[k]=$(k).value);
+  data.pages=Number(data.pages)||0;
+  data.currentPage=Math.min(Number(data.currentPage)||0,data.pages||Infinity);
+  if(data.pages && data.currentPage>=data.pages && data.status==="Currently reading") data.status="Finished";
+  if(editId){
+    Object.assign(books.find(x=>x.id===editId),data);
+  }else{
+    books.push({id:Date.now(),...data,rating:"",review:"",characters:"",lessons:"",quotes:""});
+  }
+  persist();
+  showPage("library");
+};
+function makeBook(b){
+  const el=document.createElement("div");
+  el.className="book";
+  const img=document.createElement("img");
+  img.src=b.cover||blankCover;
+  img.onerror=()=>img.src=blankCover;
+  img.alt=b.title;
+  const p=document.createElement("p");
+  p.textContent=b.title;
+  el.append(img,p);
+  el.onclick=()=>openBook(b.id);
+  return el;
+}
+function renderLibrary(){
+  const root=$("shelves");root.innerHTML="";
+  const groups=[
+    ["Currently reading","Currently reading"],
+    ["Finished books","Finished"],
+    ["Want to read","Want to read"],
+    ["Paused","Paused"]
+  ];
+  groups.forEach(([heading,status])=>{
+    const group=books.filter(b=>b.status===status);
+    if(!group.length)return;
+    const h=document.createElement("h3");h.textContent=heading;
+    const shelf=document.createElement("div");shelf.className="shelf";
+    group.forEach(b=>shelf.appendChild(makeBook(b)));
+    root.append(h,shelf);
+  });
+  if(!books.length)root.innerHTML="<p>Your library is waiting for its first book ♡</p>";
+}
+function openBook(id){
+  activeId=id;
+  const b=books.find(x=>x.id===id);
+  $("detailTitle").textContent=b.title;
+  $("detailAuthor").textContent=b.author||"Unknown author";
+  $("detailGenre").textContent=b.genre||"";
+  $("detailStatus").textContent=b.status;
+  $("detailCover").src=b.cover||blankCover;
+  $("detailCover").onerror=()=>{$("detailCover").src=blankCover};
+  $("detailCurrent").max=b.pages||"";
+  $("detailCurrent").value=b.currentPage||0;
+  $("detailRating").value=b.rating||"";
+  $("detailReview").value=b.review||"";
+  $("detailCharacters").value=b.characters||"";
+  $("detailLessons").value=b.lessons||"";
+  $("detailQuotes").value=b.quotes||"";
+  const percent=b.pages?Math.min(100,Math.round((b.currentPage||0)/b.pages*100)):0;
+  $("progressText").textContent=`${b.currentPage||0} / ${b.pages||"?"} pages · ${percent}%`;
+  $("detailBar").style.width=percent+"%";
+  showPage("detail");
+}
+function editBook(){openForm(activeId)}
+function updateProgress(){
+  const b=books.find(x=>x.id===activeId);
+  b.currentPage=Math.max(0,Number($("detailCurrent").value)||0);
+  if(b.pages && b.currentPage>=b.pages){
+    b.currentPage=b.pages;b.status="Finished";
+    if(!b.finishDate)b.finishDate=new Date().toISOString().slice(0,10);
+  }
+  persist();openBook(activeId);
+}
+function saveJournal(){
+  const b=books.find(x=>x.id===activeId);
+  b.rating=$("detailRating").value;
+  b.review=$("detailReview").value;
+  b.characters=$("detailCharacters").value;
+  b.lessons=$("detailLessons").value;
+  b.quotes=$("detailQuotes").value;
+  persist();alert("Your journal has been saved ♡");
+}
+function deleteBook(){
+  if(!confirm("Delete this book and its journal?"))return;
+  books=books.filter(x=>x.id!==activeId);
+  persist();showPage("library");
+}
+function renderHome(){
+  const finished=books.filter(b=>b.status==="Finished").length;
+  $("totalBooks").textContent=books.length;
+  $("finishedBooks").textContent=finished;
+  $("totalPages").textContent=books.reduce((n,b)=>n+(Number(b.currentPage)||0),0);
+  $("goalText").textContent=`${finished} of ${goal} books`;
+  $("goalBar").style.width=Math.min(100,finished/goal*100)+"%";
+  $("currentShelf").innerHTML="";
+  books.filter(b=>b.status==="Currently reading").forEach(b=>$("currentShelf").appendChild(makeBook(b)));
+  if(!$("currentShelf").children.length)$("currentShelf").textContent="No books in progress yet ♡";
+}
+function changeGoal(){
+  const n=prompt("How many books do you want to read this year?",goal);
+  if(n===null||!Number.isFinite(Number(n))||Number(n)<1)return;
+  goal=Number(n);localStorage.setItem("readingGoal",goal);renderHome();
+}
+function renderStats(){
+  $("sBooks").textContent=books.length;
+  $("sPages").textContent=books.reduce((n,b)=>n+(Number(b.currentPage)||0),0);
+  const ratings=books.filter(b=>b.rating).map(b=>Number(b.rating));
+  $("sAverage").textContent=ratings.length?(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1):"—";
+  $("statusStats").innerHTML="";
+  ["Currently reading","Finished","Want to read","Paused"].forEach(s=>{
+    const count=books.filter(b=>b.status===s).length;
+    const p=document.createElement("p");
+    p.textContent=`${s}: ${count}`;
+    $("statusStats").appendChild(p);
+  });
+}
+function markReading(){
+  const date=$("readingDate").value;
+  if(!date)return alert("Choose a date first.");
+  if(!readingDays.includes(date))readingDays.push(date);
+  persist();renderCalendar();
+}
+function renderCalendar(){
+  const now=new Date();
+  const year=now.getFullYear(),month=now.getMonth();
+  $("readingDate").value=new Date().toISOString().slice(0,10);
+  $("calendarGrid").innerHTML="";
+  const first=new Date(year,month,1).getDay();
+  const days=new Date(year,month+1,0).getDate();
+  ["S","M","T","W","T","F","S"].forEach(d=>{
+    const el=document.createElement("div");el.className="day";el.textContent=d;
+    $("calendarGrid").appendChild(el);
+  });
+  for(let i=0;i<first;i++)$("calendarGrid").appendChild(document.createElement("div"));
+  for(let d=1;d<=days;d++){
+    const date=`${year}-${String(month+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
+    const el=document.createElement("div");el.className="day";
+    if(readingDays.includes(date))el.classList.add("read");
+    el.textContent=d;$("calendarGrid").appendChild(el);
+  }
+}
+function renderQuotes(){
+  $("allQuotes").innerHTML="";
+  books.filter(b=>b.quotes?.trim()).forEach(b=>{
+    const box=document.createElement("div");box.className="quote";
+    const title=document.createElement("strong");title.textContent=b.title;
+    const quote=document.createElement("p");quote.textContent=b.quotes;
+    box.append(title,quote);$("allQuotes").appendChild(box);
+  });
+  if(!$("allQuotes").children.length)$("allQuotes").textContent="Your favourite quotes will appear here ♡";
+}
+renderHome();
+</script>
+</body>
+</html>
